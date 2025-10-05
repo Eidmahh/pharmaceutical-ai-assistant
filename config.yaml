@@ -1,0 +1,227 @@
+# Configuration file for Hikma Pharmaceuticals Chatbot
+
+# Application Settings
+app:
+  name: "HikmaBot"
+  version: "1.0.0"
+  description: "Advanced Pharmaceutical Intelligence Assistant"
+  debug: false
+
+# Data Configuration
+data:
+  input_directory: "Data sets"
+  cache_directory: "./cache"
+  persist_directory: "./vector_store"
+  processed_documents_cache: "processed_documents.json"
+  
+  # Data processing settings
+  max_chunk_size: 1000
+  chunk_overlap: 100
+  max_documents_per_source: 1000
+  
+  # Supported file types
+  supported_extensions:
+    - ".pdf"
+    - ".csv"
+    - ".txt"
+    - ".json"
+
+# Model Configuration
+model:
+  # Primary model for chat
+  chat_model: "llama3.1:8b"
+  
+  # Alternative models
+  alternatives:
+    - "llama3.1:70b"  # For complex reasoning
+    - "mistral:7b"    # Faster responses
+    - "codellama:7b"  # Code-related queries
+  
+  # Model parameters
+  temperature: 0.1
+  max_tokens: 512
+  context_window: 8192
+  top_p: 0.9
+  top_k: 40
+
+# Embedding Configuration
+embeddings:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  device: "cuda"  # GPU enabled for RTX 4060
+  normalize_embeddings: true
+  
+  # Alternative embedding models
+  alternatives:
+    - "sentence-transformers/all-mpnet-base-v2"  # Higher quality
+    - "sentence-transformers/paraphrase-MiniLM-L6-v2"  # Paraphrase detection
+
+# Retrieval Configuration
+retrieval:
+  # Hybrid retrieval weights
+  dense_weight: 0.6
+  sparse_weight: 0.4
+  
+  # Retrieval parameters
+  top_k: 10
+  score_threshold: 0.3
+  rerank_top_k: 5
+  
+  # Cross-encoder for reranking
+  cross_encoder_model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  
+  # Query expansion
+  enable_query_expansion: true
+  max_expanded_queries: 3
+
+# Agent Configuration
+agents:
+  # Agent routing thresholds
+  confidence_threshold: 0.6
+  max_retries: 3
+  timeout_seconds: 30
+  
+  # Specialized agents
+  medical_agent:
+    enabled: true
+    confidence_boost: 0.1
+  
+  shipment_agent:
+    enabled: true
+    tracking_patterns:
+      - "SHIP\\d{3}"
+      - "HK\\d{6}"
+  
+  company_agent:
+    enabled: true
+    
+  # Validation settings
+  validation:
+    enabled: true
+    min_confidence_for_response: 0.4
+    add_disclaimer_below: 0.6
+
+# UI Configuration
+ui:
+  title: "HikmaBot - Pharmaceutical Intelligence"
+  theme: "light"
+  sidebar_expanded: true
+  
+  # Chat settings
+  max_message_history: 50
+  show_reasoning_by_default: false
+  enable_export: true
+  
+  # Analytics
+  enable_analytics: true
+  show_performance_metrics: true
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/hikma_chatbot.log"
+  max_file_size: "10MB"
+  backup_count: 5
+  
+  # Component-specific logging
+  components:
+    data_ingestion: "INFO"
+    retrieval: "INFO"
+    agents: "INFO"
+    ui: "WARNING"
+
+# Performance Configuration
+performance:
+  # Caching
+  enable_caching: true
+  cache_ttl_hours: 24
+  max_cache_size_mb: 500
+  
+  # Processing limits
+  max_concurrent_queries: 5
+  query_timeout_seconds: 60
+  
+  # Memory management
+  max_memory_usage_gb: 4
+  garbage_collect_interval: 100
+
+# Security Configuration
+security:
+  # Input validation
+  max_query_length: 1000
+  allowed_file_types: [".pdf", ".csv", ".txt"]
+  
+  # Rate limiting
+  max_requests_per_minute: 30
+  max_requests_per_hour: 500
+  
+  # Content filtering
+  enable_content_filter: true
+  blocked_patterns:
+    - "personal medical advice"
+    - "dosage recommendations"
+
+# Database Configuration (if using external databases)
+database:
+  enabled: false
+  type: "postgresql"  # or "mysql", "sqlite"
+  host: "localhost"
+  port: 5432
+  name: "hikma_chatbot"
+  username: ""
+  password: ""
+  
+  # Connection pool
+  min_connections: 5
+  max_connections: 20
+
+# API Configuration (if exposing REST API)
+api:
+  enabled: false
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  
+  # API keys
+  require_api_key: false
+  api_keys: []
+  
+  # CORS
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8501"  # Streamlit default
+
+# Monitoring Configuration
+monitoring:
+  enabled: true
+  
+  # Metrics to track
+  metrics:
+    - "query_count"
+    - "response_time"
+    - "confidence_scores"
+    - "error_rate"
+    - "user_satisfaction"
+  
+  # Health checks
+  health_check_interval: 60
+  
+  # Alerts
+  alerts:
+    low_confidence_threshold: 0.4
+    high_response_time_threshold: 10.0
+    error_rate_threshold: 0.1
+
+# Development Configuration
+development:
+  debug_mode: false
+  hot_reload: false
+  profiling: false
+  
+  # Test data
+  use_mock_data: false
+  mock_data_size: 100
+  
+  # Debugging
+  save_intermediate_results: false
+  verbose_logging: false
